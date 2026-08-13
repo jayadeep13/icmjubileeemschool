@@ -127,12 +127,30 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-page py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
-          <p>
+        <div className="container-page py-6 flex flex-col sm:grid sm:grid-cols-3 items-center gap-3 text-xs text-white/50">
+          <p className="sm:justify-self-start">
             © {new Date().getFullYear()} {schoolData.name}. All Rights
             Reserved.
           </p>
-          <div className="flex items-center gap-5">
+          <p className="flex items-center gap-2 sm:justify-self-center">
+            Designed &amp; Developed By{" "}
+            <a
+              href="https://www.pandjtechnologies.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-white/70 font-medium hover:text-gold-400 transition-colors"
+            >
+              <Image
+                src="/p&jlogo.png"
+                alt=""
+                width={18}
+                height={18}
+                className="h-[18px] w-[18px] rounded-full object-cover"
+              />
+              P &amp; J Technologies
+            </a>
+          </p>
+          <div className="flex items-center gap-5 sm:justify-self-end">
             <Link href="/privacy-policy" className="hover:text-gold-400">
               Privacy Policy
             </Link>

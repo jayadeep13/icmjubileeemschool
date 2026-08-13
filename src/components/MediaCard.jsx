@@ -1,5 +1,6 @@
 import { ImageIcon } from "lucide-react";
 import * as Icons from "lucide-react";
+import Image from "next/image";
 
 export const MEDIA_CARD_ACCENTS = [
   { bg: "bg-gold-50", text: "text-gold-600", bar: "from-gold-500 via-gold-400 to-gold-500" },
@@ -17,12 +18,12 @@ export default function MediaCard({ image, title, description, icon, index = 0 }
       <div className={`h-1 w-full bg-gradient-to-r ${accent.bar}`} />
       <div className="relative aspect-[4/3] bg-paper-soft overflow-hidden">
         {image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={image}
             alt={title}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="h-full w-full flex flex-col items-center justify-center gap-2 text-navy-900/15">

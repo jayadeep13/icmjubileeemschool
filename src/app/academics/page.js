@@ -1,5 +1,6 @@
 import { GraduationCap, ImageIcon } from "lucide-react";
 import * as Icons from "lucide-react";
+import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import FooterTicker from "@/components/FooterTicker";
 import SectionHeading from "@/components/SectionHeading";
@@ -108,12 +109,12 @@ function ResourceCard({ image, title, description, icon }) {
     <div className="rounded-xl overflow-hidden shadow-[0_16px_40px_rgba(16,28,71,0.14)]">
       <div className="relative h-64 sm:h-[26rem] overflow-hidden">
         {image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={image}
             alt={title}
-            loading="lazy"
-            className="h-full w-full object-cover animate-slow-zoom"
+            fill
+            sizes="(min-width: 640px) 50vw, 100vw"
+            className="object-cover animate-slow-zoom"
           />
         ) : (
           <div className="h-full w-full bg-navy-50 flex items-center justify-center text-navy-900/15">

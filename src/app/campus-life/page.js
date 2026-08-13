@@ -1,5 +1,6 @@
 import { Bus, Phone, ArrowRight, ImageIcon } from "lucide-react";
 import * as Icons from "lucide-react";
+import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import FooterTicker from "@/components/FooterTicker";
 import SectionHeading from "@/components/SectionHeading";
@@ -121,8 +122,13 @@ function FacilityRow({ image, title, description, icon, index = 0 }) {
   const imageBlock = (
     <div className="relative aspect-[16/10] rounded-xl overflow-hidden shadow-[0_20px_44px_rgba(16,28,71,0.16)]">
       {image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt={title} loading="lazy" className="h-full w-full object-cover" />
+        <Image
+          src={image}
+          alt={title}
+          fill
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="object-cover"
+        />
       ) : (
         <div className="h-full w-full bg-paper-soft flex items-center justify-center text-navy-900/15">
           <ImageIcon size={32} />

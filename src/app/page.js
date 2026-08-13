@@ -285,12 +285,12 @@ export default async function HomePage() {
             {facilitiesHighlights.map((f, i) => (
               <Reveal key={f.title} variant="up" delay={i * 100}>
                 <div className="group relative aspect-square rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(16,28,71,0.04)] transition-shadow duration-300 hover:shadow-[0_16px_36px_rgba(16,28,71,0.18)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={f.image}
                     alt={f.title}
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    fill
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-transparent" />
                   <p className="absolute inset-x-0 bottom-0 p-4 font-display text-sm sm:text-base font-semibold text-white">
@@ -376,12 +376,12 @@ export default async function HomePage() {
             {activityCategories.slice(0, 4).map((a, i) => (
               <Reveal key={a.title} variant="up" delay={i * 90}>
                 <div className="group relative aspect-square rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(16,28,71,0.04)] transition-shadow duration-300 hover:shadow-[0_16px_36px_rgba(16,28,71,0.18)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={a.image}
                     alt={a.title}
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    fill
+                    sizes="(min-width: 640px) 25vw, 50vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-transparent" />
                   <p className="absolute inset-x-0 bottom-0 p-4 font-display text-sm sm:text-base font-semibold text-white">
