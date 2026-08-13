@@ -7,21 +7,26 @@ import PageTransition from "@/components/PageTransition";
 import { schoolData, siteMeta } from "@/data/schoolData";
 import { getAdmissionsYear } from "@/lib/admissionsYear";
 
-// NOTE: Google Fonts (Playfair Display / Inter) could not be fetched in this
-// build environment, so the type system falls back to a curated system-font
-// stack defined in globals.css (--font-playfair / --font-inter custom
-// properties). To restore the exact webfonts once deployed to an environment
-// with internet access, reinstate:
-//   import { Playfair_Display, Inter } from "next/font/google";
-// and apply the returned `.variable` classNames below as before.
 
 export const metadata = {
   metadataBase: new URL(siteMeta.siteUrl),
   title: {
     default: siteMeta.title,
-    template: "%s | ICM Jubilee English Medium School",
+    template: "%s | ICM Jubilee English Medium School, Hanuman Junction",
   },
   description: siteMeta.description,
+  keywords: [
+    "ICM Jubilee English Medium School",
+    "English medium school Hanuman Junction",
+    "school in Hanuman Junction",
+    "school in Bapulapadu Mandal",
+    "school in Krishna District",
+    "school admissions Andhra Pradesh",
+    "Nursery to 7th class school",
+    "best school Hanuman Junction",
+    "affordable English medium school Andhra Pradesh",
+  ],
+  authors: [{ name: schoolData.name }],
   openGraph: {
     title: siteMeta.title,
     description: siteMeta.description,
@@ -55,6 +60,8 @@ export default async function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "School",
     name: schoolData.name,
+    url: siteMeta.siteUrl,
+    description: siteMeta.description,
     address: {
       "@type": "PostalAddress",
       streetAddress: schoolData.address.line1,
@@ -65,6 +72,12 @@ export default async function RootLayout({ children }) {
     telephone: schoolData.contact.phones[0],
     email: schoolData.contact.email,
     logo: `${siteMeta.siteUrl}/logo.png`,
+    image: `${siteMeta.siteUrl}/logo.png`,
+    sameAs: [
+      schoolData.social.instagram,
+      schoolData.social.facebook,
+      schoolData.social.youtube,
+    ],
   };
 
   return (
