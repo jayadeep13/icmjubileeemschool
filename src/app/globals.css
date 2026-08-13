@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+:root {
+  /* Derived from the ICM Jubilee crest: navy ring + gold rays + green ring + maroon type */
+  --color-navy-950: #0c1533;
+  --color-navy-900: #101c47;
+  --color-navy-800: #16265f;
+  --color-navy-700: #1c2f74;
+  --color-navy-600: #253c8f;
+  --color-navy-50: #eef1fb;
+
+  --color-green-700: #1f6b40;
+  --color-green-600: #257f4c;
+  --color-green-500: #2f9459;
+  --color-green-50: #eef7f0;
+
+  --color-gold-600: #c88a1f;
+  --color-gold-500: #e0a53a;
+  --color-gold-400: #edbf63;
+  --color-gold-50: #fbf3e2;
+
+  --color-maroon-700: #7c2320;
+  --color-maroon-600: #9a2e28;
+  --color-maroon-500: #b6392f;
+
+  --color-ink-900: #171e2e;
+  --color-ink-700: #33394a;
+  --color-ink-500: #667085;
+  --color-ink-300: #a1a8b8;
+
+  --color-paper: #ffffff;
+  --color-paper-soft: #f6f7f3;
+  --color-paper-line: #e6e8e1;
+
+  --background: #ffffff;
+  --foreground: #171e2e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-navy-950: var(--color-navy-950);
+  --color-navy-900: var(--color-navy-900);
+  --color-navy-800: var(--color-navy-800);
+  --color-navy-700: var(--color-navy-700);
+  --color-navy-600: var(--color-navy-600);
+  --color-navy-50: var(--color-navy-50);
+
+  --color-green-700: var(--color-green-700);
+  --color-green-600: var(--color-green-600);
+  --color-green-500: var(--color-green-500);
+  --color-green-50: var(--color-green-50);
+
+  --color-gold-600: var(--color-gold-600);
+  --color-gold-500: var(--color-gold-500);
+  --color-gold-400: var(--color-gold-400);
+  --color-gold-50: var(--color-gold-50);
+
+  --color-maroon-700: var(--color-maroon-700);
+  --color-maroon-600: var(--color-maroon-600);
+  --color-maroon-500: var(--color-maroon-500);
+
+  --color-ink-900: var(--color-ink-900);
+  --color-ink-700: var(--color-ink-700);
+  --color-ink-500: var(--color-ink-500);
+  --color-ink-300: var(--color-ink-300);
+
+  --color-paper: var(--color-paper);
+  --color-paper-soft: var(--color-paper-soft);
+  --color-paper-line: var(--color-paper-line);
+
+  /* Elegant serif for headings + clean humanist sans for body, using a
+     high-quality system-font stack (no external font fetch required). If
+     this project is later deployed with internet access, next/font/google
+     can reinstate Playfair Display + Inter — see note in layout.js. */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino,
+    "Book Antiqua", Georgia, "Times New Roman", serif;
+  --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.sunray-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-paper-line) 20%, var(--color-paper-line) 80%, transparent);
+}
+.sunray-divider::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--color-gold-500);
+  border-radius: 999px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+@media (min-width: 640px) {
+  .container-page { padding-left: 2rem; padding-right: 2rem; }
+}
+
+.eyebrow {
+  font-family: var(--font-sans), sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.3s ease;
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: reveal-up 0.7s ease forwards;
+}
+@keyframes reveal-up {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  animation: reveal-left 0.7s ease forwards;
+}
+@keyframes reveal-left {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  animation: reveal-right 0.7s ease forwards;
+}
+@keyframes reveal-right {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+.animate-marquee-slow {
+  animation: marquee 36s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-aurora {
+  background-image: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(224, 165, 58, 0.35) 18%,
+    transparent 32%,
+    rgba(34, 110, 78, 0.35) 48%,
+    transparent 62%,
+    rgba(224, 165, 58, 0.28) 78%,
+    transparent 96%
+  );
+  background-size: 240% 240%;
+  mix-blend-mode: screen;
+  animation: aurora-sweep 11s ease-in-out infinite;
+}
+@keyframes aurora-sweep {
+  0%, 100% { background-position: 0% 40%; }
+  50% { background-position: 100% 60%; }
+}
+
+.animate-chip-wave {
+  display: inline-block;
+  transform-style: preserve-3d;
+  animation: chip-wave 2.6s ease-in-out infinite;
+}
+@keyframes chip-wave {
+  0%, 100% { transform: perspective(500px) translateY(0) rotateX(0deg); }
+  50% { transform: perspective(500px) translateY(-10px) rotateX(10deg); }
+}
+
+.animate-float-3d-a {
+  animation: float-3d-a 6.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+@keyframes float-3d-a {
+  0%, 100% { transform: perspective(800px) translateY(0) rotate3d(1, 1, 0, 8deg); }
+  50% { transform: perspective(800px) translateY(-16px) rotate3d(1, 1, 0, 2deg); }
+}
+
+.animate-float-3d-b {
+  animation: float-3d-b 8s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+@keyframes float-3d-b {
+  0%, 100% { transform: perspective(800px) translateY(0) rotate3d(1, -1, 0, -7deg); }
+  50% { transform: perspective(800px) translateY(14px) rotate3d(1, -1, 0, -1deg); }
+}
+
+.animate-float-3d-c {
+  animation: float-3d-c 9.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+@keyframes float-3d-c {
+  0%, 100% { transform: perspective(900px) translate(0, 0) rotate3d(1, 1, 1, 10deg); }
+  50% { transform: perspective(900px) translate(14px, -18px) rotate3d(1, 1, 1, -6deg); }
+}
+
+.animate-mesh-drift {
+  animation: mesh-drift 16s ease-in-out infinite;
+  background-size: 160% 160%;
+}
+@keyframes mesh-drift {
+  0%, 100% { background-position: 15% 20%; }
+  50% { background-position: 85% 60%; }
+}
+
+.animate-blob-morph-a {
+  animation: blob-morph-a 13s ease-in-out infinite;
+}
+@keyframes blob-morph-a {
+  0%, 100% { border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%; transform: translate(0, 0) scale(1) rotate(0deg); }
+  33% { border-radius: 65% 35% 40% 60% / 60% 40% 60% 40%; transform: translate(4%, -6%) scale(1.12) rotate(8deg); }
+  66% { border-radius: 35% 65% 55% 45% / 40% 60% 40% 60%; transform: translate(-5%, 5%) scale(0.94) rotate(-6deg); }
+}
+
+.animate-blob-morph-b {
+  animation: blob-morph-b 17s ease-in-out infinite;
+}
+@keyframes blob-morph-b {
+  0%, 100% { border-radius: 55% 45% 38% 62% / 40% 62% 38% 60%; transform: translate(0, 0) scale(1) rotate(0deg); }
+  33% { border-radius: 40% 60% 60% 40% / 55% 35% 65% 45%; transform: translate(-6%, 4%) scale(0.9) rotate(-10deg); }
+  66% { border-radius: 60% 40% 45% 55% / 45% 60% 40% 55%; transform: translate(5%, -4%) scale(1.15) rotate(7deg); }
+}
+
+.animate-blob-morph-c {
+  animation: blob-morph-c 21s ease-in-out infinite;
+}
+@keyframes blob-morph-c {
+  0%, 100% { border-radius: 48% 52% 60% 40% / 55% 48% 52% 45%; transform: translate(0, 0) scale(1); }
+  50% { border-radius: 60% 40% 45% 55% / 45% 55% 45% 55%; transform: translate(3%, 3%) scale(1.08); }
+}
+
+.animate-letter-wave {
+  display: inline-block;
+  animation: letter-wave 2.2s ease-in-out infinite;
+}
+@keyframes letter-wave {
+  0%, 100% { transform: translateY(0); opacity: 0.65; }
+  50% { transform: translateY(-2.5px); opacity: 1; }
+}
+
+.animate-type-in {
+  display: inline-block;
+  opacity: 0;
+  animation: type-in 0.01s linear forwards;
+}
+@keyframes type-in {
+  to { opacity: 1; }
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 12s ease-in-out infinite alternate;
+}
+@keyframes slow-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+.animate-zoom-loop {
+  animation: zoom-loop 14s ease-in-out infinite;
+}
+@keyframes zoom-loop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.09); }
+}
+
+.animate-page-transition-veil {
+  animation: page-transition-veil 650ms ease-in-out forwards;
+}
+@keyframes page-transition-veil {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.animate-page-transition-logo {
+  animation: page-transition-logo 650ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes page-transition-logo {
+  0% { transform: scale(0.6) rotate(-8deg); opacity: 0; }
+  35% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+  55% { transform: scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: scale(0.85) rotate(0deg); opacity: 0; }
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
+}
