@@ -228,6 +228,61 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* RENOVATED CAMPUS / RE-INAUGURATION */}
+      <section className="py-20 sm:py-28 bg-paper-soft">
+        <div className="container-page grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <Reveal variant="left">
+            <div className="relative aspect-square max-w-md mx-auto lg:mx-0 rounded-2xl overflow-hidden border border-paper-line shadow-[0_20px_50px_rgba(16,28,71,0.16)]">
+              <Image
+                src="/inogration.jpeg"
+                alt="Inauguration of the renovated ICM Jubilee English Medium School building, 20 May 2025"
+                fill
+                sizes="(min-width: 1024px) 28rem, 90vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
+
+          <Reveal variant="right" delay={120}>
+            <div>
+              <p className="eyebrow text-gold-600 mb-3">A New Chapter</p>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-navy-950 leading-tight">
+                Our Renovated Building, Blessed &amp; Inaugurated
+              </h2>
+              <p className="mt-5 text-ink-700 leading-relaxed">
+                In May 2025, ICM Jubilee English Medium School marked a proud
+                milestone — the blessing and inauguration of our renovated
+                school building, a meaningful step forward in giving every
+                child a safer, brighter and more welcoming place to learn.
+              </p>
+              <p className="mt-4 text-ink-500 leading-relaxed">
+                The renovated building was blessed and inaugurated by{" "}
+                <strong className="text-navy-950 font-semibold">
+                  His Grace the Most Rev. Dr. John S. D. Raju Nakka
+                </strong>
+                , Bishop Primus of the ICM Churches, alongside{" "}
+                <strong className="text-navy-950 font-semibold">
+                  Dr. John Leo Nakka
+                </strong>{" "}
+                (MBBS, MS &ndash; Ortho-CL), Vice Chairman of the
+                institution.
+              </p>
+              <p className="mt-4 text-ink-500 leading-relaxed">
+                This renewed campus reflects our ongoing commitment — guided
+                by our Correspondent, Ravi Kumar Kukati — to keep building an
+                environment where children can learn, grow and thrive.
+              </p>
+              <div className="mt-6 inline-flex items-center gap-2.5 bg-white border border-paper-line rounded-full px-4 py-2 shadow-sm">
+                <CalendarCheck2 size={16} className="text-green-700" />
+                <span className="text-sm font-semibold text-navy-950">
+                  20th May 2025
+                </span>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* CLASSES OFFERED */}
       <section className="relative py-20 sm:py-28 bg-navy-950 overflow-hidden">
         <div

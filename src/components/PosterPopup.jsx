@@ -47,7 +47,7 @@ export default function PosterPopup() {
         aria-hidden="true"
       />
       <div
-        className={`relative max-w-3xl w-full rounded-2xl overflow-hidden bg-white shadow-[0_30px_70px_rgba(16,28,71,0.4)] transition-all duration-300 ${
+        className={`relative max-w-[92vw] max-h-[85vh] rounded-2xl overflow-hidden shadow-[0_30px_70px_rgba(16,28,71,0.4)] transition-all duration-300 ${
           visible ? "scale-100 translate-y-0" : "scale-95 translate-y-3"
         }`}
       >
@@ -62,7 +62,7 @@ export default function PosterPopup() {
         <img
           src={poster.url}
           alt="School announcement"
-          className="w-full h-auto max-h-[85vh] object-contain bg-navy-950"
+          className="block max-w-[92vw] max-h-[85vh] w-auto h-auto object-contain"
         />
       </div>
     </div>
